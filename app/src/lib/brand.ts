@@ -19,15 +19,15 @@ export const SHOW_COPILOTKIT_UPSELL = false;
  * Who this deployment points people to for help taking it further, in the menu entry where
  * CopilotKit's offer was: a short dialog and the partner's own booking page.
  */
-/** Off until CloudTern approves its name here in writing. */
+/** Off until there is an offer to show; fill in `PARTNER` first. */
 export const SHOW_PARTNER = false;
 
 export const PARTNER = {
-  name: "CloudTern",
-  label: "Work with CloudTern",
-  title: "Bring a private AI workspace to your team",
-  line: "CloudTern helps teams plan and run AI on their own terms: private models, agents wired to the tools you already use, and the guardrails to put it in front of real work. Book a call with an AI transformation lead.",
-  bookingUrl: "https://calendly.com/cloudtern/ai-transformation-leader",
+  name: "",
+  label: "",
+  title: "",
+  line: "",
+  bookingUrl: "",
 } as const;
 
 /**
