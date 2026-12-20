@@ -3,6 +3,7 @@ import { OpenBotLogo } from "@/components/edition/openbot-logo";
 import {
   type Icon,
   IconBolt,
+  IconBriefcase,
   IconCompass,
   IconLayoutCollage,
   IconLayoutDashboard,
@@ -13,7 +14,7 @@ import {
 import { currentUserQueryOptions } from "@/lib/auth/queries";
 import { isOrganizationAdmin } from "@/lib/auth/roles";
 import { useBotAdmin } from "@/lib/bot-admin/use-bot-admin";
-import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
+import { PARTNER, SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import {
   deploymentCapabilitiesQueryOptions,
   offersMemory,
@@ -122,6 +123,13 @@ const TEAM_FEATURES_ITEM: NavigationItem = {
   label: "OpenBot for Business",
   icon: OpenBotLogo,
   section: "account",
+};
+
+/** The same entry, for this deployment's partner (`PARTNER`) in place of CopilotKit's offer. */
+const PARTNER_ITEM: NavigationItem = {
+  ...TEAM_FEATURES_ITEM,
+  label: PARTNER.label,
+  icon: IconBriefcase,
 };
 
 export const NAVIGATION: readonly NavigationItem[] = [
@@ -235,7 +243,7 @@ export function navigationFor(
   const settings = offered.findIndex((item) => item.id === "settings");
   return [
     ...offered.slice(0, settings),
-    ...(SHOW_COPILOTKIT_UPSELL ? [TEAM_FEATURES_ITEM] : []),
+    ...[SHOW_COPILOTKIT_UPSELL ? TEAM_FEATURES_ITEM : PARTNER_ITEM],
     ...offered.slice(settings),
   ];
 }

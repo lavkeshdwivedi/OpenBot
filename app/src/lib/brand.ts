@@ -16,6 +16,18 @@ export const BRAND_NAME = "Kogni";
 export const SHOW_COPILOTKIT_UPSELL = false;
 
 /**
+ * Who this deployment points people to for help taking it further, in the menu entry where
+ * CopilotKit's offer was: a short dialog and the partner's own booking page.
+ */
+export const PARTNER = {
+  name: "CloudTern",
+  label: "Work with CloudTern",
+  title: "Bring a private AI workspace to your team",
+  line: "CloudTern helps teams plan and run AI on their own terms: private models, agents wired to the tools you already use, and the guardrails to put it in front of real work. Book a call with an AI transformation lead.",
+  bookingUrl: "https://calendly.com/cloudtern/ai-transformation-leader",
+} as const;
+
+/**
  * A standalone "OpenBot": not CopilotKit's other products and licences ("OpenBot Desktop",
  * "OpenBot Cloud", "OpenBot for Business", "OpenBot license"), whose names stay theirs.
  */

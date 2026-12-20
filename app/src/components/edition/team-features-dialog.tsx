@@ -42,7 +42,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
+import { PARTNER, SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import type { NavigationItem } from "@/lib/navigation";
 import {
   type AppBusinessPlace,
@@ -154,7 +154,7 @@ export function openTeamFeatures(
   from: AppBusinessPlace,
   as: TeamFeaturesView = "business",
 ) {
-  if (!SHOW_COPILOTKIT_UPSELL) return;
+  if (!SHOW_COPILOTKIT_UPSELL && from !== "account_menu") return;
   openedFrom = from;
   openedAs = as;
   setOpen(true);
@@ -172,7 +172,51 @@ function subscribe(listener: () => void) {
  * up the list in three sentences.
  */
 export function TeamFeaturesDialog() {
-  return SHOW_COPILOTKIT_UPSELL ? <TeamFeaturesDialogShown /> : null;
+  return SHOW_COPILOTKIT_UPSELL ? (
+    <TeamFeaturesDialogShown />
+  ) : (
+    <PartnerDialog />
+  );
+}
+
+/** This deployment's partner (`PARTNER`): who they are, and their booking page beside it. */
+function PartnerDialog() {
+  const isOpen = useSyncExternalStore(subscribe, () => open);
+  useEffect(() => () => setOpen(false), []);
+  const embed = `${PARTNER.bookingUrl}?hide_gdpr_banner=1&embed_type=Inline&embed_domain=${
+    typeof window === "undefined" ? "" : window.location.host
+  }`;
+  return (
+    <Dialog onOpenChange={setOpen} open={isOpen}>
+      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-5xl">
+        <div className="flex min-h-0 flex-col overflow-y-auto sm:grid sm:grid-cols-[2fr_3fr] sm:overflow-hidden">
+          <div className="flex flex-col gap-4 p-6 sm:p-8" data-brand-keep>
+            <DialogHeader>
+              <DialogTitle>{PARTNER.title}</DialogTitle>
+              <DialogDescription>{PARTNER.line}</DialogDescription>
+            </DialogHeader>
+            <a
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "self-start",
+              )}
+              href={PARTNER.bookingUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Open the booking page
+              <IconArrowUpRight />
+            </a>
+          </div>
+          <iframe
+            className="h-[640px] w-full border-0 sm:h-[min(720px,80vh)]"
+            src={embed}
+            title={`Book a call with ${PARTNER.name}`}
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 function TeamFeaturesDialogShown() {
