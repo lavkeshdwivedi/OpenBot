@@ -14,7 +14,7 @@ import {
 import { currentUserQueryOptions } from "@/lib/auth/queries";
 import { isOrganizationAdmin } from "@/lib/auth/roles";
 import { useBotAdmin } from "@/lib/bot-admin/use-bot-admin";
-import { PARTNER, SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
+import { PARTNER, SHOW_COPILOTKIT_UPSELL, SHOW_PARTNER } from "@/lib/brand";
 import {
   deploymentCapabilitiesQueryOptions,
   offersMemory,
@@ -243,7 +243,11 @@ export function navigationFor(
   const settings = offered.findIndex((item) => item.id === "settings");
   return [
     ...offered.slice(0, settings),
-    ...[SHOW_COPILOTKIT_UPSELL ? TEAM_FEATURES_ITEM : PARTNER_ITEM],
+    ...(SHOW_COPILOTKIT_UPSELL
+      ? [TEAM_FEATURES_ITEM]
+      : SHOW_PARTNER
+        ? [PARTNER_ITEM]
+        : []),
     ...offered.slice(settings),
   ];
 }

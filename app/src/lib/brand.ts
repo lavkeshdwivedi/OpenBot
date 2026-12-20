@@ -19,6 +19,9 @@ export const SHOW_COPILOTKIT_UPSELL = false;
  * Who this deployment points people to for help taking it further, in the menu entry where
  * CopilotKit's offer was: a short dialog and the partner's own booking page.
  */
+/** Off until CloudTern approves its name here in writing. */
+export const SHOW_PARTNER = false;
+
 export const PARTNER = {
   name: "CloudTern",
   label: "Work with CloudTern",

@@ -42,7 +42,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { PARTNER, SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
+import { PARTNER, SHOW_COPILOTKIT_UPSELL, SHOW_PARTNER } from "@/lib/brand";
 import type { NavigationItem } from "@/lib/navigation";
 import {
   type AppBusinessPlace,
@@ -154,7 +154,8 @@ export function openTeamFeatures(
   from: AppBusinessPlace,
   as: TeamFeaturesView = "business",
 ) {
-  if (!SHOW_COPILOTKIT_UPSELL && from !== "account_menu") return;
+  if (!SHOW_COPILOTKIT_UPSELL && (!SHOW_PARTNER || from !== "account_menu"))
+    return;
   openedFrom = from;
   openedAs = as;
   setOpen(true);
@@ -174,9 +175,9 @@ function subscribe(listener: () => void) {
 export function TeamFeaturesDialog() {
   return SHOW_COPILOTKIT_UPSELL ? (
     <TeamFeaturesDialogShown />
-  ) : (
+  ) : SHOW_PARTNER ? (
     <PartnerDialog />
-  );
+  ) : null;
 }
 
 /** This deployment's partner (`PARTNER`): who they are, and their booking page beside it. */
