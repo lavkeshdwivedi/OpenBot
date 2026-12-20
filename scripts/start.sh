@@ -339,7 +339,7 @@ identifies_as_openbot() {
     # The app is static HTML with nothing to interrogate, so its title is the identity available.
     app)
       curl -fsS --max-time 3 "http://localhost:$port/" 2>/dev/null \
-        | grep -i '<title>[^<]*OpenBot' >/dev/null
+        | grep -iE '<title>[^<]*(OpenBot|Kogni)' >/dev/null
       ;;
     # Compose services on dedicated loopback ports, answering a route named for this stack.
     *)

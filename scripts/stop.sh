@@ -105,7 +105,7 @@ identifies_as_openbot() {
       ;;
     app)
       curl -fsS --max-time 3 "http://localhost:$port/" 2>/dev/null \
-        | grep -i '<title>[^<]*OpenBot' >/dev/null
+        | grep -iE '<title>[^<]*(OpenBot|Kogni)' >/dev/null
       ;;
   esac
 }

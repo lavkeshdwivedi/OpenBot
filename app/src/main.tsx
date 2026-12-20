@@ -6,6 +6,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { brandThePage } from "./lib/brand";
 import { settleFromSetup } from "./lib/desktop/from-setup";
 import { installAppErrorReporting } from "./lib/error-reporting";
 import { guardSecondaryClicks } from "./lib/link-clicks";
@@ -18,6 +19,9 @@ import "./styles.css";
 
 // Before anything draws: a page the browser translates keeps working (lib/page-translators.ts).
 surviveTranslators();
+
+// This deployment's own name in place of OpenBot's, on everything drawn (lib/brand.ts).
+brandThePage();
 
 // Before anything draws, so an error the first screen throws is told to OpenBot too.
 installAppErrorReporting();

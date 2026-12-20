@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "OpenBot",
-  "short_name": "OpenBot",
+  "name": "Kogni",
+  "short_name": "Kogni",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

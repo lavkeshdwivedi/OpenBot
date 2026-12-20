@@ -1,0 +1,6 @@
+# kogni-brand: the server hands out this checkout's rebranded app build (app/dist, `bun run build`
+# in app/) in place of the copy inside its image.
+services:
+  server:
+    volumes:
+      - ./app/dist:/app/app/dist:ro
