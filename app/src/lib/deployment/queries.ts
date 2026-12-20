@@ -20,7 +20,7 @@ import {
   DEFAULT_ATTACHMENT_LIMITS,
 } from "@/lib/channels/attachments";
 import { askServedBuild, thisBuild } from "@/lib/chunk-recovery";
-import { ClientError } from "@/lib/client";
+import { ClientError, NoAnswerError } from "@/lib/client";
 import { desktopShell } from "@/lib/desktop/shell";
 import { inDesktopCookieMode } from "@/lib/desktop/window-sign-in";
 import { noteKindsSent } from "@/lib/live/hinted";
@@ -386,7 +386,14 @@ async function asNobody(options: {
       credentials: "omit",
     });
   } catch (error) {
-    if (!(error instanceof ClientError) || error.status !== 403) throw error;
+    /*
+     * A sign-in gate in front of the deployment (Cloudflare Access and the like) lets through only
+     * requests carrying its cookie, so one asked as nobody is sent to its login page and never
+     * answered. Asked again with cookies, it is.
+     */
+    const gated = error instanceof NoAnswerError;
+    if (!gated && (!(error instanceof ClientError) || error.status !== 403))
+      throw error;
     return getDeployment(DEPLOYMENT_ORGANIZATION, options);
   }
 }
