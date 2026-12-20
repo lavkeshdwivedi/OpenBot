@@ -354,6 +354,23 @@ function SignScreen() {
             </>
           )}
         </motion.div>
+        {/* kogni-brand: the MIT notice and the trademark line the OpenBot policy asks a rename for. */}
+        <motion.p
+          className="mt-10 text-center text-xs text-muted-foreground text-balance"
+          data-brand-keep=""
+          transition={{ duration: ENTRANCE_SECONDS, ease: EASE_OUT }}
+          variants={{ hidden, shown }}
+        >
+          Built on OpenBot by CopilotKit (
+          <a className="underline" href="/LICENSE.txt">
+            MIT licence
+          </a>
+          ). OpenBot and CopilotKit are trademarks of Tawkit, Inc. Not
+          affiliated with or endorsed by CopilotKit.{" "}
+          <a className="underline" href="https://lavkesh.com/privacy">
+            Privacy
+          </a>
+        </motion.p>
       </motion.div>
     </div>
   );
