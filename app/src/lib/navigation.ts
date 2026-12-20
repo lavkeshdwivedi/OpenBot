@@ -13,6 +13,7 @@ import {
 import { currentUserQueryOptions } from "@/lib/auth/queries";
 import { isOrganizationAdmin } from "@/lib/auth/roles";
 import { useBotAdmin } from "@/lib/bot-admin/use-bot-admin";
+import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import {
   deploymentCapabilitiesQueryOptions,
   offersMemory,
@@ -234,7 +235,7 @@ export function navigationFor(
   const settings = offered.findIndex((item) => item.id === "settings");
   return [
     ...offered.slice(0, settings),
-    TEAM_FEATURES_ITEM,
+    ...(SHOW_COPILOTKIT_UPSELL ? [TEAM_FEATURES_ITEM] : []),
     ...offered.slice(settings),
   ];
 }

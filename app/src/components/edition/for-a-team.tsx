@@ -1,13 +1,14 @@
-import { IconUsersGroup } from "@/components/icons";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ComponentProps, ReactNode } from "react";
 import { Trademark } from "@/components/edition/brand-name";
 import { OpenBotLogo } from "@/components/edition/openbot-logo";
 import { openTeamFeatures } from "@/components/edition/team-features-dialog";
+import { IconUsersGroup } from "@/components/icons";
 import { PageEmpty } from "@/components/layout/page-parts";
 import { PageShell } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import { deploymentCapabilitiesQueryOptions } from "@/lib/deployment/queries";
 
 /** The sentence an Admin setting that needs a team shows in the personal edition. */
@@ -30,17 +31,19 @@ export function ForATeam({ children }: { children?: ReactNode }) {
   return (
     <PageEmpty
       action={
-        <Button
-          onClick={() => openTeamFeatures("admin")}
-          size="sm"
-          variant="outline"
-        >
-          <OpenBotLogo />
-          <span>
-            Meet OpenBot for Business
-            <Trademark />
-          </span>
-        </Button>
+        SHOW_COPILOTKIT_UPSELL && (
+          <Button
+            onClick={() => openTeamFeatures("admin")}
+            size="sm"
+            variant="outline"
+          >
+            <OpenBotLogo />
+            <span>
+              Meet OpenBot for Business
+              <Trademark />
+            </span>
+          </Button>
+        )
       }
       icon={IconUsersGroup}
       title="For a team"

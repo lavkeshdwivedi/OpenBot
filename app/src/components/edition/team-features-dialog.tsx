@@ -1,4 +1,22 @@
 import {
+  BOOK_A_DEMO_LINE,
+  BUSINESS_FEATURE_GROUPS,
+  BUSINESS_FEATURES_MORE,
+  type BusinessFeatureIcon,
+} from "@openbot/shared/openbot-for-business";
+import { Link, type LinkProps } from "@tanstack/react-router";
+import type * as React from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { Trademarked } from "@/components/edition/brand-name";
+import { BusinessOrb } from "@/components/edition/business-orb";
+import { OpenBotLogo } from "@/components/edition/openbot-logo";
+import {
   type Icon,
   IconAdjustments,
   IconArrowUpRight,
@@ -15,18 +33,6 @@ import {
   IconUsers,
   IconUsersGroup,
 } from "@/components/icons";
-import { Link, type LinkProps } from "@tanstack/react-router";
-import type * as React from "react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
-import { Trademarked } from "@/components/edition/brand-name";
-import { BusinessOrb } from "@/components/edition/business-orb";
-import { OpenBotLogo } from "@/components/edition/openbot-logo";
 import { BookingCalendar } from "@/components/onboarding/booking-calendar";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -36,6 +42,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import type { NavigationItem } from "@/lib/navigation";
 import {
   type AppBusinessPlace,
@@ -43,12 +50,6 @@ import {
   SELF_HOSTED_GUIDE_URL,
 } from "@/lib/openbot-for-business";
 import { cn } from "@/lib/utils";
-import {
-  BOOK_A_DEMO_LINE,
-  BUSINESS_FEATURE_GROUPS,
-  BUSINESS_FEATURES_MORE,
-  type BusinessFeatureIcon,
-} from "@openbot/shared/openbot-for-business";
 
 /** Each feature's icon. Desktop's first screen draws the same features with the same icons. */
 const FEATURE_ICONS: Record<BusinessFeatureIcon, Icon> = {
@@ -153,6 +154,7 @@ export function openTeamFeatures(
   from: AppBusinessPlace,
   as: TeamFeaturesView = "business",
 ) {
+  if (!SHOW_COPILOTKIT_UPSELL) return;
   openedFrom = from;
   openedAs = as;
   setOpen(true);
@@ -170,6 +172,10 @@ function subscribe(listener: () => void) {
  * up the list in three sentences.
  */
 export function TeamFeaturesDialog() {
+  return SHOW_COPILOTKIT_UPSELL ? <TeamFeaturesDialogShown /> : null;
+}
+
+function TeamFeaturesDialogShown() {
   const isOpen = useSyncExternalStore(subscribe, () => open);
   // Closed when the layout holding it goes (signing out), so it never reopens by itself later.
   useEffect(() => () => setOpen(false), []);
@@ -428,6 +434,7 @@ export function NavigationTarget({
  * takes that description's size (`className="text-xs"`).
  */
 export function BusinessComputerLink({ className }: { className?: string }) {
+  if (!SHOW_COPILOTKIT_UPSELL) return null;
   return (
     <button
       className={cn(

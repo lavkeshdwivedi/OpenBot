@@ -10,6 +10,12 @@
 export const BRAND_NAME = "Kogni";
 
 /**
+ * Whether the app offers CopilotKit's paid OpenBot for Business (its dialog, the Calendly booking,
+ * the onboarding step, the menu entry and the in-page links). This deployment is not theirs to sell.
+ */
+export const SHOW_COPILOTKIT_UPSELL = false;
+
+/**
  * A standalone "OpenBot": not CopilotKit's other products and licences ("OpenBot Desktop",
  * "OpenBot Cloud", "OpenBot for Business", "OpenBot license"), whose names stay theirs.
  */
@@ -55,12 +61,45 @@ function skipped(node: Node): boolean {
   return !element || Boolean(element.closest(SKIP));
 }
 
+/** CopilotKit's other names, as the words that follow "OpenBot" in them. */
+const THEIRS =
+  /^\s+(?:Desktop|Cloud|Mobile|Recorder|for Business|licen[cs]e|Pro|Enterprise)\b/;
+
+/**
+ * The text drawn right after a node, past a trademark sign: BrandName draws "OpenBot", the sign and
+ * " for Business" as separate pieces, so the words that make it theirs are not in the node itself.
+ */
+function textAfter(node: Node): string {
+  let text = "";
+  for (
+    let next = node.nextSibling;
+    next && text.length < 40;
+    next = next.nextSibling
+  ) {
+    if (next instanceof Element && next.matches("sup[data-slot='trademark']"))
+      continue;
+    text += next.textContent ?? "";
+  }
+  if (
+    !text &&
+    node.parentElement &&
+    node.parentElement.childNodes.length <= 2
+  ) {
+    // "OpenBot" alone in its own span: look past the span.
+    return textAfter(node.parentElement);
+  }
+  return text;
+}
+
 function renameText(node: Text): void {
   const value = node.nodeValue;
-  if (value?.includes("OpenBot") && !skipped(node)) {
-    const renamed = rename(value);
-    if (renamed !== value) node.nodeValue = renamed;
+  if (!value?.includes("OpenBot") || skipped(node)) return;
+  let renamed = rename(value);
+  // A name that ends this node may be the start of one of theirs, finished in the next node.
+  if (/\bOpenBot\s*$/.test(value) && THEIRS.test(textAfter(node))) {
+    renamed = renamed.replace(new RegExp(`${BRAND_NAME}(\\s*)$`), "OpenBot$1");
   }
+  if (renamed !== value) node.nodeValue = renamed;
 }
 
 function renameAttributes(element: Element): void {

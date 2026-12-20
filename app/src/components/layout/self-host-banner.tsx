@@ -1,7 +1,8 @@
-import { IconX } from "@/components/icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { openTeamFeatures } from "@/components/edition/team-features-dialog";
+import { IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import { deploymentCapabilitiesQueryOptions } from "@/lib/deployment/queries";
 import {
   dismissSelfHostBannerMutationOptions,
@@ -15,7 +16,7 @@ import {
  * the banner is on (a fork running OpenBot for its own people turns it off), and this person's
  * preferences have to say they have not closed it.
  */
-export function SelfHostBanner() {
+export function SelfHostBannerShown() {
   const queryClient = useQueryClient();
   const { data: capabilities } = useQuery(deploymentCapabilitiesQueryOptions());
   const { data: preferences, userId } = useUserPreferences();
@@ -64,4 +65,8 @@ export function SelfHostBanner() {
       </span>
     </aside>
   );
+}
+
+export function SelfHostBanner() {
+  return SHOW_COPILOTKIT_UPSELL ? <SelfHostBannerShown /> : null;
 }

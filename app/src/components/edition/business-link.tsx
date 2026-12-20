@@ -6,6 +6,7 @@ import { OpenBotLogo } from "@/components/edition/openbot-logo";
 import { openTeamFeatures } from "@/components/edition/team-features-dialog";
 import { IconX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 import { deploymentCapabilitiesQueryOptions } from "@/lib/deployment/queries";
 
 /**
@@ -34,7 +35,7 @@ function readDismissed(): boolean {
  *
  * Hidden until the deployment says which edition it is, so it never flashes on a team deployment.
  */
-export function BusinessLink() {
+export function BusinessLinkShown() {
   const { data: capabilities } = useQuery(deploymentCapabilitiesQueryOptions());
   const [dismissed, setDismissed] = useState(readDismissed);
 
@@ -71,4 +72,8 @@ export function BusinessLink() {
       </Button>
     </span>
   );
+}
+
+export function BusinessLink() {
+  return SHOW_COPILOTKIT_UPSELL ? <BusinessLinkShown /> : null;
 }

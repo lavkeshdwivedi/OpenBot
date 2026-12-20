@@ -1,3 +1,4 @@
+import { SHOW_COPILOTKIT_UPSELL } from "@/lib/brand";
 /**
  * Which onboarding steps a person has. One rule per step, here and nowhere else. The route reads
  * the facts once, on arrival, and asks `stepsFor`.
@@ -42,7 +43,7 @@ export const STEP_ORDER: StepId[] = [
  * runs it. Off, the step is left out for everyone and nothing else changes. A constant, not a setting: the build-time config carries only the
  * brand, and a server setting would be an API change.
  */
-export const BUSINESS_STEP = true;
+export const BUSINESS_STEP = SHOW_COPILOTKIT_UPSELL;
 
 export type OnboardingFacts = {
   /** This OpenBot has terms to agree to (Cloud), so the `/terms` page comes first, not Welcome. */
